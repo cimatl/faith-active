@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>믿음의 역동성과 신학의 나침반 | Active Learning Quiz</title>
+    <style>
+        :root {
+            --primary: #2c3e50; /* Sizemore's Deep Foundation */
+            --accent: #e67e22;  /* Migliore's Dynamic Faith */
+            --light: #ecf0f1;
+            --success: #27ae60;
+            --fail: #c0392b;
+            --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: #f4f7f6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 20px;
+            flex-grow: 1;
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Intro Section */
+        .intro-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-outline { background: white; border: 2px solid var(--primary); color: var(--primary); }
+
+        /* Review Section (Deep Dive) */
+        .review-item {
+            background: #f8f9fa;
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .review-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .badge-exe { background: #d4e6f1; color: #2980b9; } /* Exegetical */
+        .badge-her { background: #fadbd8; color: #c0392b; } /* Hermeneutical */
+
+        .review-q { font-weight: bold; color: #333; margin-bottom: 5px; }
+        .review-a { font-size: 0.9rem; color: #555; line-height: 1.5; }
+
+        /* Quiz Section */
+        .progress-bar {
+            height: 6px;
+            background: #eee;
+            margin-bottom: 20px;
+            border-radius: 3px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            color: #2c3e50;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #eee;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover { border-color: var(--primary); }
+        
+        .option.correct { background: #d5f5e3; border-color: var(--success); color: #145a32; }
+        .option.wrong { background: #fadbd8; border-color: var(--fail); color: #7b241c; }
+        .option.disabled { pointer-events: none; opacity: 0.7; }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f1f2f6;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #2c3e50;
+            display: none;
+        }
+
+        /* Result Section */
+        .result-box {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .score { font-size: 3rem; font-weight: 800; color: var(--accent); }
+        .teach-model {
+            background: #e8f8f5;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>믿음의 역동성과 신학의 나침반</h1>
+        <p>Sizemore & Migliore 통합 과정</p>
+    </header>
+
+    <div id="intro-screen" class="section active">
+        <div class="intro-card">
+            <h3>강의 핵심 요약</h3>
+            <p style="font-size: 0.95rem; line-height: 1.6; color: #555;">
+                "믿음은 신학의 엔진이고,<br>신학은 믿음의 핸들(나침반)입니다."<br><br>
+                본 퀴즈는 수업 중 다룬 <b>Deep Dive 질문</b>들을 복습하고, 
+                <b>7가지 핵심 개념</b>을 평가하도록 구성되었습니다.
+            </p>
+        </div>
+        <button class="btn btn-outline" onclick="goToSection('review-screen')">🔍 Deep Dive 복습하기</button>
+        <button class="btn btn-primary" onclick="startQuiz()">🚀 퀴즈 시작하기</button>
+    </div>
+
+    <div id="review-screen" class="section">
+        <h3 style="margin-top:0;">핵심 질문 다시보기</h3>
+        <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">퀴즈를 풀기 전, 수업 중 토론했던 6가지 질문을 상기해 봅시다.</p>
+
+        <div class="review-item">
+            <span class="review-badge badge-exe">주해 Q1. Rom 10:17</span>
+            <div class="review-q">Logos vs Rhēma</div>
+            <div class="review-a">믿음은 단순한 정보(Logos)가 아니라, 선포되어 사건이 되는 말씀(Rhēma)에 직면할 때 발생합니다.</div>
+        </div>
+        <div class="review-item">
+            <span class="review-badge badge-exe">주해 Q2. Heb 11:1</span>
+            <div class="review-q">Hypostasis (실체)</div>
+            <div class="review-a">믿음은 막연한 감정이 아니라, 하나님 나라의 '권리증(Title Deed)'이자 현재적 실체입니다.</div>
+        </div>
+        <div class="review-item">
+            <span class="review-badge badge-exe">주해 Q3. Rom 1:5</span>
+            <div class="review-q">믿음의 순종 (Obedience of Faith)</div>
+            <div class="review-a">믿음과 순종은 분리되지 않습니다. 계산되지 않아도 신뢰하기에 따르는 것이 진짜 믿음입니다.</div>
+        </div>
+
+        <div class="review-item">
+            <span class="review-badge badge-her">해석 Q4. Truth & Wholeness</span>
+            <div class="review-q">My Faith vs The Faith</div>
+            <div class="review-a">개인의 확신(My Faith)이 공적 신앙(The Faith)과 충돌할 때, '전체성'의 나침반으로 교정해야 합니다.</div>
+        </div>
+        <div class="review-item">
+            <span class="review-badge badge-her">해석 Q5. Context</span>
+            <div class="review-q">검색 vs 사색 (신학함)</div>
+            <div class="review-a">즉답을 구하는 시대에, 질문을 품고 씨름하는 신학적 사고는 영적 근육을 키우는 필수 과정입니다.</div>
+        </div>
+        <div class="review-item">
+            <span class="review-badge badge-her">해석 Q6. Practice</span>
+            <div class="review-q">현대판 침례 (Testing)</div>
+            <div class="review-a">세상의 방식(성공주의)을 거부하고 하나님을 신뢰함을 삶으로 증명하는 것이 현대의 믿음의 시험입니다.</div>
+        </div>
+
+        <button class="btn btn-primary" onclick="startQuiz()">준비 완료! 퀴즈 풀기 ➡️</button>
+    </div>
+
+    <div id="quiz-screen" class="section">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        
+        <div id="quiz-container">
+            </div>
+
+        <div id="feedback-area" class="feedback">
+            <strong id="feedback-title"></strong>
+            <p id="feedback-text" style="margin:5px 0 0;"></p>
+            <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="margin-top:10px;">다음 문제</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="section">
+        <div class="result-box">
+            <h2>수업 완료! 🎉</h2>
+            <p>당신의 점수는?</p>
+            <div class="score"><span id="final-score">0</span> / 7</div>
+            <p id="result-msg"></p>
+        </div>
+
+        <div class="teach-model">
+            <h4>[Next Step: T-E-A-C-H 적용]</h4>
+            <p>이번 주 설교를 들을 때 연습장에 기록해보세요:</p>
+            <ul>
+                <li><b>T</b>estimony: 어떤 증언을 들었는가?</li>
+                <li><b>E</b>vidence: 어떤 확신을 얻었는가?</li>
+                <li><b>A</b>llegiance: 어떤 순종을 요구받는가?</li>
+                <li><b>C</b>ritique: 어떤 신학적 질문이 생기는가?</li>
+                <li><b>H</b>orizon: 나의 시야가 어떻게 확장되었는가?</li>
+            </ul>
+        </div>
+
+        <button class="btn btn-outline" onclick="location.reload()">처음으로 돌아가기</button>
+    </div>
+</div>
+
+<script>
+    // --- Data: 7 MC Quiz ---
+    const quizData = [
+        {
+            q: "Q1. Sizemore가 말한 유다서 3장의 'The Faith(그 믿음)'의 의미는?",
+            options: ["개인의 주관적 확신", "공적이고 객관적인 기독교의 내용/진리", "구원 얻는 순간의 감정"],
+            answer: 1,
+            expl: "Sizemore는 믿음을 주관적 감정이 아니라, 사도들로부터 전해진 객관적인 진리의 체계('그 믿음')로 정의합니다."
+        },
+        {
+            q: "Q2. 로마서 10:17에 따르면 믿음이 형성되는 1차적 통로는?",
+            options: ["기적적인 체험", "인간의 고행과 수행", "그리스도의 말씀(증언)을 들음"],
+            answer: 2,
+            expl: "믿음은 자의적으로 생기지 않고, 외부로부터 선포된 말씀(Testimony)을 들을 때 발생합니다."
+        },
+        {
+            q: "Q3. Sizemore가 말하는 '참된 순종(믿음의 순종)'의 특징은?",
+            options: ["이해 타산이 맞을 때 따르는 것", "이해가 안 되어도 대상을 신뢰하기에 따르는 것", "체면 때문에 어쩔 수 없이 따르는 것"],
+            answer: 1,
+            expl: "아브라함의 예처럼, 인간적 계산으로는 손해 같아도 하나님을 신뢰하기에 따르는 것이 진짜 믿음의 순종입니다."
+        },
+        {
+            q: "Q4. Migliore가 정의한 안셀무스의 '신학' 정의는?",
+            options: ["교리의 기계적 암기", "불신앙의 표현", "신앙이 이해를 추구하는 활동"],
+            answer: 2,
+            expl: "'Fides Quaerens Intellectum' - 신학은 믿음이 없어서가 아니라, 믿음이 살아있기 때문에 더 깊은 이해를 갈구하는 과정입니다."
+        },
+        {
+            q: "Q5. '신학은 필요 없다, 단순한 믿음이면 된다'는 태도에 대한 Migliore의 반박은?",
+            options: ["단순주의는 미숙함과 왜곡(맹신)의 위험이 있다", "신학은 엘리트들의 전유물이므로 평신도는 몰라도 된다", "단순한 믿음이 최고다"],
+            answer: 0,
+            expl: "단순함은 좋지만, 성찰 없는 '단순주의'는 이데올로기에 이용당하거나 맹신이 될 위험이 있습니다."
+        },
+        {
+            q: "Q6. Migliore가 제시한 신학의 4가지 나침반(규율)이 아닌 것은?",
+            options: ["진리 (Truth)", "전체성 (Wholeness)", "효율성 (Efficiency)", "맥락 (Context)"],
+            answer: 2,
+            expl: "신학은 효율성을 따지는 경영학이 아닙니다. 진리, 전체성, 맥락, 실천이 올바른 규율입니다."
+        },
+        {
+            q: "Q7. 강의에서 제시된 T-E-A-C-H 모델 중, 신학적 사고로 가짜 복음을 검증하는 단계는?",
+            options: ["T (Testimony)", "E (Evidence)", "C (Critique)", "H (Horizon)"],
+            answer: 2,
+            expl: "C는 Critique & Compass로, 신학적 질문을 통해 맹목적 믿음을 교정하고 방향을 잡는 단계입니다."
+        }
+    ];
+
+    // --- Logic ---
+    let currentIdx = 0;
+    let score = 0;
+
+    function goToSection(id) {
+        document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function startQuiz() {
+        currentIdx = 0;
+        score = 0;
+        goToSection('quiz-screen');
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const qData = quizData[currentIdx];
+        const container = document.getElementById('quiz-container');
+        const feedback = document.getElementById('feedback-area');
+        const nextBtn = document.getElementById('next-btn');
+        
+        // Progress bar
+        const pct = ((currentIdx) / quizData.length) * 100;
+        document.getElementById('progress').style.width = pct + '%';
+
+        // Reset UI
+        feedback.style.display = 'none';
+        
+        let html = `<div class="question-text">${qData.q}</div>`;
+        qData.options.forEach((opt, idx) => {
+            html += `<div class="option" onclick="checkAnswer(${idx}, this)">${opt}</div>`;
+        });
+        container.innerHTML = html;
+
+        // Button text update (Last question)
+        if (currentIdx === quizData.length - 1) {
+            nextBtn.innerText = "결과 확인하기 🏆";
+        } else {
+            nextBtn.innerText = "다음 문제 ➡️";
+        }
+    }
+
+    function checkAnswer(selectedIdx, el) {
+        // Prevent multiple clicks
+        if (el.parentElement.querySelector('.disabled')) return;
+
+        const qData = quizData[currentIdx];
+        const opts = document.querySelectorAll('.option');
+        
+        opts.forEach(opt => opt.classList.add('disabled')); // Lock options
+
+        const feedback = document.getElementById('feedback-area');
+        const title = document.getElementById('feedback-title');
+        const text = document.getElementById('feedback-text');
+
+        if (selectedIdx === qData.answer) {
+            el.classList.add('correct');
+            score++;
+            title.innerText = "✅ 정답입니다!";
+            title.style.color = "var(--success)";
+        } else {
+            el.classList.add('wrong');
+            opts[qData.answer].classList.add('correct'); // Show correct answer
+            title.innerText = "❌ 오답입니다.";
+            title.style.color = "var(--fail)";
+        }
+
+        text.innerHTML = qData.expl;
+        feedback.style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if (currentIdx < quizData.length) {
+            renderQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        goToSection('result-screen');
+        document.getElementById('final-score').innerText = score;
+        
+        const msg = document.getElementById('result-msg');
+        if (score === 7) {
+            msg.innerText = "완벽합니다! 숲과 나무를 모두 꿰뚫으셨군요! 🌲👏";
+        } else if (score >= 5) {
+            msg.innerText = "훌륭합니다! 핵심 개념을 잘 이해하고 계십니다. 👍";
+        } else {
+            msg.innerText = "수고하셨습니다! Deep Dive 복습을 다시 해보세요. 💪";
+        }
+    }
+</script>
+
+</body>
+</html>
